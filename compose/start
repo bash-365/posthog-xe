@@ -1,0 +1,5 @@
+#!/bin/bash
+# Written by upstream bin/deploy-hobby; mounted at /compose in the web container.
+./compose/wait
+./bin/migrate
+./bin/docker-server

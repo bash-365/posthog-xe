@@ -1,0 +1,26 @@
+name: CI
+
+# Lightweight checks only: shellcheck, no tracked secrets, and compose validation of the
+# pinned upstream hobby stack. No scheduled runs.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install shellcheck
+        run: sudo apt-get update -q && sudo apt-get install -y -q shellcheck
+      - name: Validate
+        run: scripts/validate.sh

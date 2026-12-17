@@ -1,0 +1,4 @@
+# The upstream PostHog commit this stack is built against (PostHog/posthog, master, 2026-12-07 or later).
+# scripts/fetch-upstream.sh checks out exactly this commit. Change it only in a PR, after re-running scripts/validate.sh.
+POSTHOG_UPSTREAM_REPO=https://github.com/PostHog/posthog.git
+POSTHOG_UPSTREAM_SHA=91bf421c3992a75773e7b2a5194978f76b57fa22

@@ -1,0 +1,3 @@
+#!/bin/bash
+# Written by upstream bin/deploy-hobby.
+./bin/temporal-django-worker

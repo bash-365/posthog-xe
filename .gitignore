@@ -1,0 +1,24 @@
+# Secrets and local env files. Never commit them; only the templates are tracked.
+.env
+.env.*
+!.env.example
+*.env
+env/
+secrets/
+
+# Upstream PostHog checkout and runtime files fetched by scripts/fetch-upstream.sh
+.upstream/
+
+# Backups (may contain personal data)
+backups/
+*.sql
+*.sql.gz
+*.tar
+*.tar.gz
+*.zip
+
+# GeoIP database downloaded from PostHog's CDN
+share/
+
+*.log
+.DS_Store

@@ -1,0 +1,52 @@
+# kit: governance v0.1.1 · features/v1
+# One entry per capability. Ids are STABLE: never renumber or reuse one. The PRD "Feature catalog"
+# block is generated from this file: python3 <hub>/tools/governance_lint.py prd-sync . --write
+schema: features/v1
+repo: bash-365/posthog-xe
+
+features:
+  - id: PXE-001
+    title: "Pinned PostHog hobby Compose stack"
+    description: "Fetches PostHog at the commit in upstream.pin and lays out the hobby stack as upstream bin/deploy-hobby does. Not yet run on XE."
+    implemented: true
+    status: planned
+    prd: [FR1]
+    surface: infra
+    link: "scripts/fetch-upstream.sh"
+    docs: "README.md"
+  - id: PXE-002
+    title: "Env templates and local secret generation"
+    description: ".env.example with CHANGE_ME placeholders; scripts/init-env.sh fills them locally without printing values. .env is git-ignored."
+    implemented: true
+    status: planned
+    prd: [FR2, NFR1]
+    surface: infra
+    link: ".env.example"
+    docs: "README.md"
+  - id: PXE-003
+    title: "PostgreSQL and ClickHouse backups"
+    description: "Backup scripts for the Postgres databases (pg_dumpall) and the ClickHouse data volume (paused tar), each with a sha256 checksum."
+    implemented: true
+    status: planned
+    prd: [FR3]
+    surface: cli
+    link: "scripts/backup-postgres.sh"
+    docs: "docs/MONITORING.md"
+  - id: PXE-004
+    title: "Health and disk monitoring"
+    description: "Read-only health snapshot of containers, volumes and free disk, plus monitoring notes."
+    implemented: true
+    status: planned
+    prd: [FR4]
+    surface: cli
+    link: "scripts/check-health.sh"
+    docs: "docs/MONITORING.md"
+  - id: PXE-005
+    title: "Rollback runbook"
+    description: "Steps to disable analytics on consumer surfaces and remove the stack from XE after a final backup."
+    implemented: true
+    status: planned
+    prd: [FR5]
+    surface: docs
+    link: "docs/ROLLBACK.md"
+    docs: "docs/ROLLBACK.md"
