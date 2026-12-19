@@ -1,6 +1,6 @@
 name: Release
 
-# kit: sdlc v__KIT_VERSION__ — thin caller of the fleet's ONE release-please
+# kit: sdlc v0.2.1 — thin caller of the fleet's ONE release-please
 # workflow (decision D5: every repo, content included, has a CHANGELOG.md that
 # release-please writes). Needs release-please-config.json and
 # .release-please-manifest.json at the repo root (templates/sdlc/release/ in
@@ -13,7 +13,7 @@ name: Release
 
 on:
   push:
-    branches: [__DEFAULT_BRANCH__]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
